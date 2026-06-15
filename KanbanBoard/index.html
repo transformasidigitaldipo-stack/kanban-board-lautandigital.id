@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<!--
+  Kanban Board
+  Dibuat oleh: lautandigital.id
+  Website: https://lautandigital.id
+-->
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kanban Board — lautandigital.id</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <header class="app-header">
+    <div class="header-inner">
+      <h1 class="app-title">
+        <span class="icon">&#9647;</span> Kanban Board
+      </h1>
+      <div class="header-actions">
+        <button class="btn btn-primary" id="btnAddTask">+ Tambah Tugas</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="board-container">
+    <div class="board" id="board">
+
+      <div class="column" data-column="todo" id="col-todo">
+        <div class="column-header">
+          <span class="column-title">To Do</span>
+          <span class="column-count badge" id="count-todo">0</span>
+        </div>
+        <div class="card-list" id="list-todo" data-column="todo">
+          <!-- Cards will be injected by JS -->
+        </div>
+        <button class="btn-add-card" data-column="todo">+ Tambah kartu</button>
+      </div>
+
+      <div class="column" data-column="inprogress" id="col-inprogress">
+        <div class="column-header">
+          <span class="column-title">In Progress</span>
+          <span class="column-count badge" id="count-inprogress">0</span>
+        </div>
+        <div class="card-list" id="list-inprogress" data-column="inprogress">
+        </div>
+        <button class="btn-add-card" data-column="inprogress">+ Tambah kartu</button>
+      </div>
+
+      <div class="column" data-column="review" id="col-review">
+        <div class="column-header">
+          <span class="column-title">Review</span>
+          <span class="column-count badge" id="count-review">0</span>
+        </div>
+        <div class="card-list" id="list-review" data-column="review">
+        </div>
+        <button class="btn-add-card" data-column="review">+ Tambah kartu</button>
+      </div>
+
+      <div class="column" data-column="done" id="col-done">
+        <div class="column-header">
+          <span class="column-title">Done</span>
+          <span class="column-count badge" id="count-done">0</span>
+        </div>
+        <div class="card-list" id="list-done" data-column="done">
+        </div>
+        <button class="btn-add-card" data-column="done">+ Tambah kartu</button>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Modal Tambah / Edit Tugas -->
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal" id="modal">
+      <div class="modal-header">
+        <h2 class="modal-title" id="modalTitle">Tambah Tugas</h2>
+        <button class="modal-close" id="btnCloseModal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label for="taskTitle">Judul <span class="required">*</span></label>
+          <input type="text" id="taskTitle" placeholder="Masukkan judul tugas..." autocomplete="off" />
+        </div>
+        <div class="form-group">
+          <label for="taskDesc">Deskripsi</label>
+          <textarea id="taskDesc" rows="3" placeholder="Tambahkan deskripsi (opsional)..."></textarea>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="taskPriority">Prioritas</label>
+            <select id="taskPriority">
+              <option value="low">Rendah</option>
+              <option value="medium" selected>Sedang</option>
+              <option value="high">Tinggi</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="taskDue">Tenggat</label>
+            <input type="date" id="taskDue" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="taskColumn">Kolom</label>
+          <select id="taskColumn">
+            <option value="todo">To Do</option>
+            <option value="inprogress">In Progress</option>
+            <option value="review">Review</option>
+            <option value="done">Done</option>
+          </select>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-ghost" id="btnCancel">Batal</button>
+        <button class="btn btn-primary" id="btnSaveTask">Simpan</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Confirm Delete -->
+  <div class="modal-overlay" id="confirmOverlay">
+    <div class="modal modal-sm" id="confirmModal">
+      <div class="modal-header">
+        <h2 class="modal-title">Hapus Tugas?</h2>
+        <button class="modal-close" id="btnCloseConfirm">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p>Tindakan ini tidak dapat dibatalkan. Yakin ingin menghapus tugas ini?</p>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-ghost" id="btnCancelDelete">Batal</button>
+        <button class="btn btn-danger" id="btnConfirmDelete">Hapus</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="app-footer">
+    <p>Dibuat dengan &#10084; oleh <a href="https://lautandigital.id" target="_blank" rel="noopener">lautandigital.id</a></p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
